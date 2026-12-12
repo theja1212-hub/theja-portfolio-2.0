@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Theja S – Full Stack Developer</title>
+<meta name="claude:search" content="Personal developer portfolio for Theja S, a MERN stack full stack developer in Chennai. Visitors browse projects, filter skills, try a hero terminal, an API explorer and a bulk email queue simulator, read FAQs, open a command palette and send a message. Neon cyber look: near-black with cyan and magenta glow, a grid background and a light mode. Similar to a developer resume website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Exo+2:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eaf6f9;--card:#fff;--ink:#08121f;--mute:#3f5870;--line:rgba(8,18,31,.18);--acc:#007c8a;--hi:#c4008f;--grid:rgba(0,124,138,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#05060d;--card:#0c0f1f;--ink:#e6faff;--mute:#8aa0b8;--line:rgba(0,240,255,.28);--acc:#00f0ff;--hi:#ff2bd6;--grid:rgba(0,240,255,.1);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#05060d;--card:#0c0f1f;--ink:#e6faff;--mute:#8aa0b8;--line:rgba(0,240,255,.28);--acc:#00f0ff;--hi:#ff2bd6;--grid:rgba(0,240,255,.1);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "IBM Plex Sans",system-ui,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;line-height:1.1;margin:0}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+#prog{position:fixed;left:0;top:0;height:3px;width:0;background:var(--hi);z-index:60}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:49}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{max-width:1040px;margin:auto;display:flex;align-items:center;gap:6px;padding:10px 20px;overflow-x:auto}
+nav .logo{font:800 20px "Bricolage Grotesque",sans-serif;margin-right:auto;color:var(--ink);text-decoration:none;white-space:nowrap}
+nav a.l{color:var(--mute);text-decoration:none;padding:6px 10px;border-radius:6px;font-size:14px;white-space:nowrap}
+nav a.l.on{color:var(--ink);box-shadow:inset 0 -2px var(--hi)}
+.ib{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
+.ib:hover{border-color:var(--acc)}
+section{max-width:1040px;margin:auto;padding:84px 20px 20px}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;padding-top:56px}
+h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.03em}
+.role{font:400 17px "IBM Plex Mono",monospace;color:var(--acc);min-height:28px;margin:14px 0}
+.role::after{content:"▍";animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.lead{max-width:52ch;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;padding:10px 18px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;font:500 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.btn.g{background:none;color:var(--ink)}
+.term{background:#02040a;color:#d6e6f5;border-radius:8px;border:1px solid var(--line);font:13.5px/1.6 "IBM Plex Mono",monospace;overflow:hidden}
+.term .bar{padding:8px 12px;background:#0a1424;color:#9db6cc;font-size:12px}
+#out{padding:12px;height:250px;overflow:auto;white-space:pre-wrap}
+#out b{color:#ff4fe0;font-weight:400}
+.tin{display:flex;gap:8px;padding:8px 12px;border-top:1px solid #0b4a55}
+.tin input{flex:1;background:none;border:0;color:inherit;font:inherit;outline:0;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:26px}
+.stat{border:1px solid var(--line);background:var(--card);padding:16px;border-radius:6px}
+.stat b{font:800 34px "Bricolage Grotesque",sans-serif;display:block;color:var(--acc)}
+.stat span{color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 14px;cursor:pointer;font:inherit;font-size:14px}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.s{background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:6px}
+.s div{display:flex;justify-content:space-between;font-size:14px}
+.m{height:6px;background:var(--line);margin-top:8px;border-radius:3px;overflow:hidden}
+.m i{display:block;height:100%;width:0;background:var(--acc);transition:width 1s}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.p h3{font-size:24px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:12px "IBM Plex Mono",monospace;border:1px solid var(--line);padding:2px 8px;border-radius:4px;color:var(--mute)}
+.p .btn{align-self:flex-start;margin-top:auto}
+.tl{border-left:2px solid var(--acc);margin-left:8px;padding-left:22px;display:grid;gap:24px}
+.tl div{position:relative}
+.tl div::before{content:"";position:absolute;left:-30px;top:8px;width:12px;height:12px;background:var(--hi);border-radius:50%}
+.tl small{color:var(--mute)}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px}
+input,textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.err{color:var(--hi);font-size:13px;min-height:18px}
+footer{max-width:1040px;margin:60px auto 0;padding:24px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(5,15,25,.6);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px;z-index:80}
+.ov.open{display:flex}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;width:min(560px,100%);padding:22px;max-height:76vh;overflow:auto}
+.cp input{width:100%;margin-bottom:8px}
+.cp button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:9px 10px;border-radius:6px;cursor:pointer;font:inherit}
+.cp button:hover,.cp button:focus{background:var(--grid)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:6px;opacity:0;transition:opacity .25s;z-index:90;pointer-events:none}
+#toast.show{opacity:1}
+#top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:none;z-index:55}
+.box ul{padding-left:18px}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 14px;font-size:14px;margin-bottom:14px}
+.badge::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#2f9e44;margin-right:8px}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.sv div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.sv h3{font-size:20px;margin-bottom:6px}.sv p{margin:0;color:var(--mute);font-size:15px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:20px}
+.demo h3{margin-bottom:12px;font-size:22px}
+.api{display:grid;grid-template-columns:260px 1fr;gap:16px}
+.eps button{display:block;width:100%;text-align:left;font:13px "IBM Plex Mono",monospace;background:none;border:1px solid var(--line);color:var(--ink);padding:7px 9px;margin-bottom:6px;border-radius:5px;cursor:pointer}
+.eps button[aria-pressed=true]{border-color:var(--acc);background:var(--grid)}
+pre{margin:0;background:#02040a;color:#d6e6f5;padding:14px;border-radius:6px;font:13px/1.5 "IBM Plex Mono",monospace;overflow:auto;min-height:220px}
+.q{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;margin:14px 0}
+.q i{height:36px;border-radius:5px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:11px "IBM Plex Mono",monospace;font-style:normal;transition:background .3s}
+.q i.sd{background:var(--acc);color:var(--bg)}.q i.wk{background:var(--hi);color:#fff}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:500}details p{margin:8px 0 0;color:var(--mute)}
+:root[data-theme="dark"] h1{text-shadow:0 0 22px rgba(0,240,255,.55)}
+/* glow removed from constantly changing text to keep 60fps */
+:root[data-theme="dark"] .btn{background:var(--acc);border-color:var(--acc);color:#05060d;box-shadow:0 0 16px rgba(0,240,255,.5)}
+:root[data-theme="dark"] .btn.g{background:none;color:var(--acc);box-shadow:0 0 10px rgba(0,240,255,.25)}
+:root[data-theme="dark"] .p,:root[data-theme="dark"] .stat,:root[data-theme="dark"] .demo,:root[data-theme="dark"] .term{box-shadow:0 0 14px rgba(0,240,255,.12)}
+:root[data-theme="dark"] nav a.l.on{box-shadow:inset 0 -2px var(--hi)}
+body{font-family:"Exo 2","Noto Sans Tamil",system-ui,sans-serif;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);overflow-x:hidden}
+h1,h2,h3,nav .logo,.stat b{font-family:"Chakra Petch","Noto Sans Tamil","Segoe UI",sans-serif;font-weight:700}
+h1{letter-spacing:-.01em}
+.btn{font-family:"Exo 2",system-ui,sans-serif;font-weight:600}
+.role,.term,.tags span,.eps button,pre,.q i{font-family:"JetBrains Mono",ui-monospace,monospace}
+.pg{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+img,svg{max-width:100%}
+#burger{display:none}
+@media (min-width:1280px){nav,section,footer{max-width:1200px}}
+@media (max-width:1024px){section{padding-top:72px}}
+@media (max-width:900px){
+.hero,.ct{grid-template-columns:1fr}
+.hero{padding-top:40px!important}
+#burger{display:inline-flex}
+nav{flex-wrap:wrap;overflow:visible;padding:10px 16px}
+nav .logo{order:1}.ib{order:2}
+nav a.l{display:none;width:100%;order:5;padding:12px 10px;border-bottom:1px solid var(--line);border-radius:0}
+nav.open a.l{display:block}
+input,textarea,.tin input{font-size:16px}
+}
+@media (max-width:700px){
+.api{grid-template-columns:1fr}
+section{padding:64px 16px 12px}
+.stats{grid-template-columns:1fr 1fr}.stat b{font-size:28px}
+.ov{padding:8vh 12px}
+.btns .btn{flex:1 1 140px;text-align:center}
+#out{height:220px}
+footer{padding:20px 16px 40px}
+}
+@media (max-width:380px){nav .ib{padding:6px 8px;font-size:12px}h1{font-size:38px}}
+@media (pointer:coarse){.ib,.chip,.btn,summary{min-height:44px}.btn{display:inline-flex;align-items:center;justify-content:center}.eps button{padding:11px 9px}}
+#prog{width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.m i{width:100%;transform:scaleX(0);transform-origin:0 50%;transition:transform 1s cubic-bezier(.2,.7,.2,1);will-change:transform}
+[hidden]{display:none!important}
+.hero{position:relative}
+#hrain{position:absolute;top:0;left:50%;margin-left:-50vw;width:100vw;height:100%;z-index:0;pointer-events:none;opacity:.4;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.hero>:not(canvas){position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+#bgp{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
+.p,.s,.stat,.sv>div,.demo,details{background:radial-gradient(240px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),var(--card)}
+.mq{overflow:hidden;border-block:1px solid var(--line);margin-top:48px;padding:10px 0}
+.mt2{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq:hover .mt2{animation-play-state:paused}
+.mt2 span{font:500 14px "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap;margin-right:36px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mon{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:center;margin-top:20px}
+.mon small{color:var(--mute);display:block}.mon b{font:700 28px "Chakra Petch",sans-serif;display:block;color:var(--acc)}
+#spark{width:100%;height:70px;display:block}
+.ic{width:22px;height:22px;flex:none;margin-right:8px;vertical-align:-6px;color:var(--ink)}
+.ot{display:flex;align-items:center}.ot .ic{width:16px;height:16px;margin-right:6px;vertical-align:0}
+.mt2 span{display:inline-flex;align-items:center}.mt2 .ic{width:18px;height:18px;vertical-align:0}
+.tags span{display:inline-flex;align-items:center}.tags .ic{width:14px;height:14px;margin-right:5px;vertical-align:0}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:var(--hi)}
+.js .tl::before{transform:scaleY(0);transform-origin:top;transition:transform 1.6s ease}.js .tl.in::before{transform:none}
+.tl div::before{animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.4)}}
+@media (max-width:700px){.mon{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.mt2,.tl div::before{animation:none}}
+@media print{#hrain,#bgp,.mq{display:none}}
+.term .bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar .ib{font-size:12px;padding:2px 8px;color:inherit;min-height:0!important}
+#orb{position:relative;height:360px;touch-action:pan-y;cursor:grab;user-select:none;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+#orb:active{cursor:grabbing}
+.ot{position:absolute;left:50%;top:50%;font:500 14px "JetBrains Mono",monospace;color:var(--acc);padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--bg);white-space:nowrap;pointer-events:none;will-change:transform,opacity}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+#mx2{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none;opacity:.6}
+.tr{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:95;background:var(--hi);box-shadow:0 0 12px var(--acc);will-change:transform}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.sg div{border:1px solid var(--line);border-radius:6px;padding:10px 12px}.sg b{display:block;font-size:24px;color:var(--acc)}
+.sr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sr span.n{flex:1;min-width:90px}.sr input{width:84px;padding:6px 8px}.sr input[placeholder]{width:auto;flex:1;min-width:140px}
+.sr .gr{width:34px;text-align:center;font-weight:600;color:var(--hi)}
+select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.role::after{animation:none}.m i{transition:none}}
+@media print{header,#top,.term,.btns,form,#orb,#mx2,.tr{display:none}body{background:#fff}.rv{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><nav aria-label="Main">
+<a class="logo" href="#top-of-page">Theja S</a>
+<a class="l" href="#about">About</a><a class="l" href="#skills">Skills</a><a class="l" href="#projects">Projects</a><a class="l" href="#demos">Demos</a><a class="l" href="#journey">Journey</a><a class="l" href="#contact">Contact</a>
+<button class="ib" id="cpBtn" aria-label="Open command menu">Search</button>
+<button class="ib" id="theme" aria-label="Switch theme">Theme</button>
+<button class="ib" id="lang" aria-label="Switch language">தமிழ்</button>
+<button class="ib" id="burger" aria-label="Toggle navigation" aria-expanded="false">☰ Menu</button>
+</nav></header>
+
+<main id="top-of-page">
+<section class="hero" style="padding-top:56px">
+<canvas id="hrain" aria-hidden="true"></canvas>
+<div>
+<div class="badge">Open to full stack roles · Chennai or remote</div>
+<h1>Theja S</h1>
+<div class="role" id="role" aria-live="off"></div>
+<p class="lead">I build fast, secure MERN applications. I came to software from mechanical engineering, so I think in systems, tolerances and bottlenecks, and I enjoy building PCs just as much as APIs.</p>
+<div class="btns"><a class="btn" href="#projects">See my projects</a><a class="btn g" href="#contact">Hire me</a><button class="btn g" id="copyMail">Copy email</button><button class="btn g" id="dlRes" hidden>Download resume</button><a class="btn g" href="https://github.com/theja1212-hub" target="_blank" rel="noopener">GitHub</a></div>
+</div>
+<div class="term" role="region" aria-label="Interactive terminal">
+<div class="bar"><span>theja@portfolio: try “help”</span><button class="ib" id="snd" aria-pressed="false">Sound: off</button></div>
+<div id="out" aria-live="polite"></div>
+<div class="tin"><span>$</span><input id="cmd" aria-label="Terminal command" autocomplete="off" spellcheck="false" placeholder="type help"></div>
+</div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mt2" id="mqt"></div></div>
+
+<section id="about">
+<h2>About</h2>
+<p class="sub">Full Stack Developer in Chennai. I design REST APIs, build React interfaces and ship them to the cloud with CI/CD. My B.Tech in Mechanical Engineering (2022–2025) taught me to break complex problems into logical parts, and I apply that to every module I write.</p>
+<div class="stats" id="stats">
+<div class="stat"><b data-n="25" data-s="%">0</b><span>faster frontend rendering</span></div>
+<div class="stat"><b data-n="15" data-s="+">0</b><span>REST endpoints designed</span></div>
+<div class="stat"><b data-n="500" data-s="+">0</b><span>daily emails, zero failures</span></div>
+<div class="stat"><b data-n="50" data-s="+">0</b><span>MERN modules optimized</span></div>
+</div>
+<div class="demo mon"><div><small>Chennai time (IST)</small><b id="clk">--:--:--</b><span class="badge" id="avl" style="margin:8px 0 0">Checking</span></div><div><small>Simulated API latency, live</small><canvas id="spark" width="320" height="70"></canvas><b id="lat">-- ms</b></div></div>
+</section>
+
+<section id="services">
+<h2>What I do</h2>
+<p class="sub">Five areas where I can start contributing from day one.</p>
+<div class="sv">
+<div><h3>Full stack web apps</h3><p>React frontends with Redux and Tailwind, backed by Node, Express and MongoDB.</p></div>
+<div><h3>Secure REST APIs</h3><p>JWT auth, role-based access, middleware, validation and clean endpoint design.</p></div>
+<div><h3>Cloud and CI/CD</h3><p>Vercel and Render deploys from GitHub, MongoDB Atlas, safe environment variables and CORS.</p></div>
+<div><h3>Performance tuning</h3><p>Finding bottlenecks, trimming render time and cutting latency in busy apps.</p></div>
+<div><h3>Systems and hardware</h3><p>Custom PC builds, OS installs and troubleshooting, so I debug the whole stack down to the machine.</p></div>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<p class="sub">Filter by area. Bars show how comfortable I am day to day.</p>
+<div class="chips" id="skChips"></div>
+<div class="sk" id="skGrid"></div>
+</section>
+
+<section id="orbit">
+<h2>Tech orbit</h2>
+<p class="sub">Drag to spin my stack in 3D. It keeps orbiting on its own.</p>
+<div id="orb" aria-label="Spinning 3D cloud of technologies"></div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<p class="sub">Three full stack projects, built end to end with the MERN stack.</p>
+<div class="chips" id="pjChips"></div>
+<div class="pg" id="pjGrid"></div>
+</section>
+
+<section id="demos">
+<h2>Live demos</h2>
+<p class="sub">Small interactive samples of how my projects behave. Everything here is sample data, not a live server.</p>
+<div class="demo"><h3>Recipe Hub API explorer</h3>
+<div class="api"><div class="eps" id="eps"></div><pre id="resp" aria-live="polite">Pick an endpoint on the left to see a sample request and response.</pre></div></div>
+<div class="demo"><h3>Bulk Mailer queue simulator</h3>
+<p style="margin:0;color:var(--mute)">Each box is one email. Orange means a retry, blue means delivered.</p>
+<div class="q" id="q"></div>
+<button class="btn" id="qgo">Send 24 emails</button> <span id="qs" style="margin-left:10px;color:var(--mute)">Idle</span></div>
+<div class="demo"><h3>School Management dashboard</h3><p style="margin:0 0 12px;color:var(--mute)">Switch roles to see how access changes. As a teacher, mark attendance and enter marks, then check the student view. Sample data only.</p><div class="chips" id="schRoles"></div><div id="sch" aria-live="polite"></div></div>
+</section>
+
+<section id="journey">
+<h2>Journey</h2>
+<div class="tl">
+<div><h3>Full Stack Developer (self-driven projects)</h3><small>2024 – now</small><p>Built Recipe Hub, a bulk mailer system and a school management system, deploying the first two on Vercel and Render, working in Agile style with Git and GitHub.</p></div>
+<div><h3>B.Tech, Mechanical Engineering</h3><small>2022 – 2025 · Dr. M.G.R. Educational and Research Institute · CGPA 7.45</small><p>Focused on engineering system logic and carried it into software development.</p></div>
+<div><h3>Hardware tinkerer</h3><small>ongoing</small><p>Custom PC builds, OS installs and troubleshooting. It keeps my debugging habits sharp.</p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>Questions you might have</h2>
+<details><summary>Do you come from a software background?</summary><p>My degree is in Mechanical Engineering. I taught myself the MERN stack by building and deploying real projects, and I bring an engineer’s habit of measuring before optimizing.</p></details>
+<details><summary>What kind of role are you looking for?</summary><p>Full stack or MERN developer roles where I can build features end to end, in Agile teams, with room to grow into cloud architecture.</p></details>
+<details><summary>Can you work on both frontend and backend?</summary><p>Yes. Recipe Hub and the Bulk Mailer cover React interfaces, REST APIs, authentication, databases and deployment.</p></details>
+<details><summary>How quickly can you start?</summary><p>Send me a message with the role details and I will reply with my availability.</p></details>
+<div class="demo" id="bot"><h3>Ask Theja’s assistant</h3><p style="margin:0 0 8px;color:var(--mute)">Automated answers based on my resume.</p><div id="chat" aria-live="polite" style="min-height:90px;max-height:220px;overflow:auto"></div><div class="sr" style="border:0"><input id="ask" placeholder="Try: skills, projects, hire" aria-label="Ask a question"><button class="btn" id="askb">Ask</button></div><div class="chips" id="sugg"></div></div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p class="sub">Open to full stack and MERN roles. Send a message and your email app will open with it ready to send.</p>
+<div class="ct">
+<div>
+<p><b>Email</b><br><a href="mailto:thejanaveen1212@gmail.com">thejanaveen1212@gmail.com</a></p>
+<p><b>Phone</b><br><a href="tel:+917904800565">+91 7904800565</a></p>
+<p><b>Location</b><br>Chennai, India</p>
+<p><b>GitHub</b><br><a href="https://github.com/theja1212-hub" target="_blank" rel="noopener">github.com/theja1212-hub</a></p>
+</div>
+<form id="form" novalidate>
+<label>Your name<input id="fn" autocomplete="name"></label>
+<label>Your email<input id="fe" type="email" autocomplete="email"></label>
+<label>Message<textarea id="fm" rows="4"></textarea></label>
+<div class="err" id="ferr" role="alert"></div>
+<button class="btn" type="submit">Send message</button>
+</form>
+</div>
+</section>
+</main>
+<footer>© 2026 Theja S. Built by hand with HTML, CSS and JavaScript. Press Ctrl K (or Cmd K) for quick navigation.</footer>
+
+<button class="btn" id="top" aria-label="Back to top">Top</button>
+<div class="ov" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box"><h3 id="mt"></h3><div id="mb"></div><div class="btns"><button class="btn g" id="mx">Close</button></div></div></div>
+<div class="ov cp" id="pal" role="dialog" aria-modal="true" aria-label="Command menu"><div class="box"><input id="pq" placeholder="Search actions" aria-label="Search actions"><div id="pl"></div></div></div>
+<canvas id="bgp" aria-hidden="true"></canvas>
+<canvas id="mx2" aria-hidden="true"></canvas>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var MAIL="thejanaveen1212@gmail.com";
+function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(function(){e.classList.remove("show")},1800)}
+
+/* technology logos (inline SVG, brand colours) */
+var S=function(b){return `<svg class='ic' viewBox='0 0 24 24' aria-hidden='true'>`+b+`</svg>`};
+var IC={
+react:S(`<g fill='none' stroke='#61DAFB' stroke-width='1.2'><ellipse cx='12' cy='12' rx='10' ry='4'/><ellipse cx='12' cy='12' rx='10' ry='4' transform='rotate(60 12 12)'/><ellipse cx='12' cy='12' rx='10' ry='4' transform='rotate(120 12 12)'/></g><circle cx='12' cy='12' r='1.8' fill='#61DAFB'/>`),
+redux:S(`<circle cx='12' cy='12' r='10' fill='#764ABC'/><path d='M8 15.5c1.6 1.6 5 1.6 6.6-1M10 9c1.6-1.4 4.4-1 5 1M8.5 12.5c0-2 1.4-3.2 3.2-3.5' fill='none' stroke='#fff' stroke-width='1.4' stroke-linecap='round'/>`),
+js:S(`<rect width='24' height='24' rx='2' fill='#F7DF1E'/><text x='22' y='21' font-size='11' font-weight='700' font-family='Arial' fill='#000' text-anchor='end'>JS</text>`),
+tw:S(`<path fill='#06B6D4' d='M12 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6C13.7 10.6 15 12 18 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.3-1.6C16.3 6.2 15 4.8 12 4.8zM6 12c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.3 1.6 1.2 1.2 2.5 2.6 5.5 2.6 3.200 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.3-1.6C10.300 13.400 9 12 6 12z'/>`),
+html:S(`<polygon points='3,2 21,2 19.4,19.5 12,22 4.6,19.5' fill='#E34F26'/><polygon points='12,4 19,4 17.6,18.4 12,20' fill='#EF652A'/><text x='12' y='16' font-size='10' font-weight='700' fill='#fff' text-anchor='middle' font-family='Arial'>5</text>`),
+css:S(`<polygon points='3,2 21,2 19.4,19.5 12,22 4.6,19.5' fill='#1572B6'/><polygon points='12,4 19,4 17.6,18.4 12,20' fill='#33A9DC'/><text x='12' y='16' font-size='10' font-weight='700' fill='#fff' text-anchor='middle' font-family='Arial'>3</text>`),
+node:S(`<polygon points='12,1.5 21.5,7 21.5,17 12,22.5 2.5,17 2.5,7' fill='#339933'/><text x='12' y='15.5' font-size='9' font-weight='700' fill='#fff' text-anchor='middle' font-family='Arial'>JS</text>`),
+ex:S(`<text x='12' y='16.5' font-size='12' font-weight='700' text-anchor='middle' fill='currentColor' font-family='Georgia,serif'>ex</text>`),
+jwt:S(`<rect width='24' height='24' rx='5' fill='#000'/><text x='12' y='15.5' font-size='8.5' font-weight='700' text-anchor='middle' fill='#00F2E6' font-family='Arial'>JWT</text><rect x='3' y='18.5' width='18' height='1.6' fill='#D63AFF'/>`),
+rest:S(`<rect width='24' height='24' rx='5' fill='#0A7E8C'/><text x='12' y='15.5' font-size='8.5' font-weight='700' text-anchor='middle' fill='#fff' font-family='Arial'>API</text>`),
+mongo:S(`<path d='M12 1.5C12.4 3.7 16.8 6.1 16.8 11.7c0 4-2.4 6.6-4.2 7.8L12 22.5l-.6-3c-1.8-1.2-4.2-3.8-4.2-7.8C7.2 6.1 11.600 3.700 12 1.500z' fill='#47A248'/><path d='M12 6v16' stroke='#B8C4C2' stroke-width='.7'/>`),
+vercel:S(`<polygon points='12,3 22.5,21 1.5,21' fill='currentColor'/>`),
+render:S(`<rect x='2' y='2' width='20' height='20' rx='5' fill='#4351E8'/><path d='M8 17V7h5a3 3 0 0 1 0 6H8m5 0l3 4' fill='none' stroke='#fff' stroke-width='1.8'/>`),
+git:S(`<g transform='rotate(45 12 12)'><rect x='5' y='5' width='14' height='14' rx='2' fill='#F05032'/></g><path d='M9.500 9v6.500M9.500 10.500l5 1.500' stroke='#fff' stroke-width='1.200' fill='none'/><g fill='#fff'><circle cx='9.500' cy='9' r='1.500'/><circle cx='9.500' cy='15.500' r='1.500'/><circle cx='14.500' cy='12' r='1.500'/></g>`),
+cloud:S(`<path d='M6.500 18a4.500 4.500 0 0 1-.6-8.960A6 6 0 0 1 17.400 8.500 4.800 4.800 0 0 1 17.500 18z' fill='#3448C5'/><path d='M9 14l3-3 3 3' stroke='#fff' stroke-width='1.400' fill='none'/>`),
+fire:S(`<path d='M5 18.500L7.200 3.200c.1-.5.7-.6 1-.2l2 3.800L5 18.500z' fill='#FFA000'/><path d='M13.500 9.500l-3 2.600-2-3.900L11 3.200c.3-.5.9-.4 1.100.1l1.400 6.200z' fill='#FFCA28'/><path d='M5 18.500l8.500-9 3.600 8.700L12 21.200c-.4.2-.9.2-1.300 0L5 18.500z' fill='#F57C00'/>`),
+ng:S(`<polygon points='12,2 2,5.500 3.700,19.500 12,22 20.300,19.500 22,5.500' fill='#DD0031'/><polygon points='12,2 22,5.500 20.300,19.500 12,22' fill='#C3002F'/><path d='M12 5.500L7 17h2l1-2.600h4L15 17h2L12 5.500zm0 3.600l1.400 3.400h-2.800L12 9.100z' fill='#fff'/>`),
+db:S(`<g fill='none' stroke='currentColor' stroke-width='1.500'><ellipse cx='12' cy='6' rx='7' ry='3'/><path d='M5 6v12c0 1.700 3.100 3 7 3s7-1.300 7-3V6M5 12c0 1.700 3.100 3 7 3s7-1.300 7-3'/></g>`),
+gear:S(`<circle cx='12' cy='12' r='3' fill='none' stroke='currentColor' stroke-width='1.600'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2' stroke='currentColor' stroke-width='1.600'/>`),
+mail:S(`<rect x='3' y='5' width='18' height='14' rx='2' fill='none' stroke='currentColor' stroke-width='1.600'/><path d='M3 7l9 6 9-6' fill='none' stroke='currentColor' stroke-width='1.600'/>`)};
+var IM=[["nodemailer","mail"],["angular","ng"],["react","react"],["redux","redux"],["javascript","js"],["tailwind","tw"],["html","html"],["css","css"],["node","node"],["express","ex"],["jwt","jwt"],["rest","rest"],["middleware","gear"],["ci/cd","gear"],["mongo","mongo"],["schema","db"],["crud","db"],["indexeddb","db"],["vercel","vercel"],["render","render"],["git","git"],["cloudinary","cloud"],["firebase","fire"]];
+function ico(n){n=String(n).toLowerCase();for(var i=0;i<IM.length;i++)if(n.indexOf(IM[i][0])>-1)return IC[IM[i][1]];return ""}
+
+/* theme */
+var root=document.documentElement;
+try{var t=localStorage.getItem("theme");if(t)root.setAttribute("data-theme",t)}catch(e){}
+$("#theme").onclick=function(){
+  var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+  var n=dark?"light":"dark";root.setAttribute("data-theme",n);
+  try{localStorage.setItem("theme",n)}catch(e){}
+};
+
+/* mobile nav */
+var nv=$("nav"),bg=$("#burger");
+bg.onclick=function(){var o=nv.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+nv.addEventListener("click",function(e){if(e.target.classList.contains("l")){nv.classList.remove("open");bg.setAttribute("aria-expanded","false")}});
+
+/* role typer */
+var roles=["Full Stack Developer","MERN Stack Engineer","REST API Designer","Cloud Deployment Builder"],ri=0,ci=0,del=false,rEl=$("#role");
+var still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(still){rEl.textContent=roles[0]}else{(function tick(){
+  var w=roles[ri];ci+=del?-1:1;rEl.textContent=w.slice(0,ci);
+  var d=del?35:80;
+  if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;d=300}
+  setTimeout(tick,d)})()}
+
+/* scroll: frame-aligned, transform-only, no layout reads in the handler */
+var secs=[].slice.call(document.querySelectorAll("section[id]")),links=[].slice.call(document.querySelectorAll("nav a.l"));
+var de=document.documentElement,prog=$("#prog"),topB=$("#top"),queued=false,topOn=false,maxS=1;
+function meas(){maxS=Math.max(1,de.scrollHeight-de.clientHeight)}
+meas();
+if(window.ResizeObserver){new ResizeObserver(meas).observe(document.body)}else{addEventListener("resize",meas)}
+function frame(){queued=false;var y=de.scrollTop||scrollY;prog.style.transform="scaleX("+Math.min(1,y/maxS)+")";var on=y>600;if(on!==topOn){topOn=on;topB.style.display=on?"block":"none"}}
+addEventListener("scroll",function(){if(!queued){queued=true;requestAnimationFrame(frame)}},{passive:true});
+var ao=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(function(s){ao.observe(s)});
+$("#top").onclick=function(){scrollTo({top:0})};
+
+/* counters + skill bars on view */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+  if(e.target.id==="stats"){var t0=performance.now(),bs=e.target.querySelectorAll("b");(function cf(t){var k=Math.min(1,(t-t0)/1100),ez=1-Math.pow(1-k,3);bs.forEach(function(b){b.textContent=Math.round(+b.dataset.n*ez)+b.dataset.s});if(k<1)requestAnimationFrame(cf)})(t0)}
+  if(e.target.id==="skGrid"){bars()}
+})},{threshold:.25});
+io.observe($("#stats"));io.observe($("#skGrid"));
+function bars(){document.querySelectorAll(".m i").forEach(function(i){i.style.transform="scaleX("+(i.dataset.w/100)+")"})}
+
+/* skills */
+var skills=[["React.js","Frontend",90],["Redux","Frontend",80],["JavaScript (ES6+)","Frontend",90],["Tailwind CSS","Frontend",85],["HTML and CSS","Frontend",92],
+["Node.js","Backend",88],["Express.js","Backend",88],["REST API design","Backend",90],["JWT and auth","Backend",85],["Middleware","Backend",80],["AngularJS","Backend",60],
+["MongoDB and Mongoose","Database",88],["Schema design","Database",85],["CRUD","Database",92],
+["Vercel and Render","Cloud",85],["Git and GitHub","Cloud",88],["Cloudinary","Cloud",82]];
+var cats=["All","Frontend","Backend","Database","Cloud"],skF="All";
+function mkChips(box,list,get,set){box.innerHTML="";list.forEach(function(c){var b=document.createElement("button");b.className="chip";b.textContent=c;b.setAttribute("aria-pressed",get()===c);b.onclick=function(){set(c);mkChips(box,list,get,set)};box.appendChild(b)})}
+function drawSk(){var g=$("#skGrid");g.innerHTML="";skills.filter(function(s){return skF==="All"||s[1]===skF}).forEach(function(s){
+  var d=document.createElement("div");d.className="s";d.innerHTML="<div><span></span><span></span></div><div class='m'><i></i></div>";
+  d.children[0].children[0].textContent=s[0];d.children[0].children[0].insertAdjacentHTML("afterbegin",ico(s[0]));d.children[0].children[1].textContent=s[2]+"%";d.querySelector("i").dataset.w=s[2];g.appendChild(d)});
+  setTimeout(bars,60)}
+mkChips($("#skChips"),cats,function(){return skF},function(c){skF=c;drawSk()});drawSk();
+
+/* projects */
+var projects=[
+{n:"Recipe Hub",k:"Full Stack",u:"https://recipe-hub-neon.vercel.app/",sub:"Full stack SaaS recipe sharing platform",tags:["React","Node.js","MongoDB","Cloudinary","Firebase"],
+ pts:["Firebase login with email/password and Google OAuth, plus JWT sessions on every API endpoint.","15+ REST endpoints for recipes, profiles, star ratings, likes, bookmarks and comments.","Cloudinary image storage with automatic compression and CDN delivery for faster recipe photos.","Offline mode with IndexedDB and Service Worker caching, so saved recipes open without internet.","Frontend on Vercel, backend on Render, CI/CD through GitHub, MongoDB Atlas in production."]},
+{n:"Bulk Mailer System",k:"Backend",u:"https://bulk-mailer-version-2.vercel.app/",sub:"High-throughput email delivery service",tags:["Node.js","Express","Nodemailer","MongoDB","React"],
+ pts:["Handles 500+ daily email requests with zero failures, using error handling and retry logic.","Asynchronous email queue on Node’s event loop cut backend latency by 15% at peak traffic.","JWT login and role-based access for an admin dashboard to compose, schedule and monitor campaigns.","Mongoose schemas for recipient lists, templates and delivery logs.","Deployed on Render and Vercel with .env secrets, Gmail SMTP and MongoDB Atlas."]},
+{n:"School Management System",k:"Full Stack",u:"https://school-management-eight-umber.vercel.app/",cred:["admin@school.com","123456"],sub:"Admin, teacher and student portal for running a school",tags:["React","Node.js","Express","MongoDB","JWT"],
+ pts:["Role-based access for admins, teachers and students, secured with JWT authentication and protected API routes.","Student, teacher, class and subject records managed through REST endpoints and Mongoose schemas.","Attendance tracking and marks entry for teachers, with result and attendance views for students.","Role-specific dashboards that summarize attendance, results and announcements.","Responsive React interface backed by MongoDB Atlas."]}];
+var pjF="All";
+function drawPj(){var g=$("#pjGrid");g.innerHTML="";projects.forEach(function(p,i){if(pjF!=="All"&&p.k!==pjF)return;
+  var d=document.createElement("article");d.className="p";
+  d.innerHTML="<h3></h3><p style='margin:0;color:var(--mute)'></p><div class='tags'></div><button class='btn'>Read the details</button>";
+  d.querySelector("h3").textContent=p.n;d.querySelector("p").textContent=p.sub;
+  p.tags.forEach(function(t){var s=document.createElement("span");s.textContent=t;s.insertAdjacentHTML("afterbegin",ico(t));d.querySelector(".tags").appendChild(s)});
+  d.querySelector("button").onclick=function(){openM(i)};
+  var lk=document.createElement("button");lk.className="chip";lk.style.alignSelf="flex-start";var st=!!lkGet(p.n);
+  var ps=function(){lk.textContent=st?"♥ Liked":"♡ Like";lk.setAttribute("aria-pressed",st)};ps();
+  lk.onclick=function(){st=!st;lkSet(p.n,st);ps();if(st)toast("Thanks for the love")};
+  d.insertBefore(lk,d.querySelector("button.btn"));
+  var row=document.createElement("div");row.style.cssText="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto";var db=d.querySelector("button.btn");db.style.marginTop="0";row.appendChild(db);
+  if(p.u){var a=document.createElement("a");a.className="btn g";a.href=p.u;a.target="_blank";a.rel="noopener";a.textContent="Live demo ↗";a.style.marginTop="0";row.appendChild(a)}
+  if(p.cred){var cl=document.createElement("p");cl.style.cssText="margin:0;font-size:14px;color:var(--mute)";cl.textContent="Demo login: "+p.cred[0]+" / "+p.cred[1];d.appendChild(cl)}
+  d.appendChild(row);g.appendChild(d)})}
+mkChips($("#pjChips"),["All","Full Stack","Backend"],function(){return pjF},function(c){pjF=c;drawPj()});drawPj();
+
+/* modal */
+var lastF=null;
+function openM(i){var p=projects[i];lastF=document.activeElement;$("#mt").textContent=p.n;var u=document.createElement("ul");
+  p.pts.forEach(function(x){var l=document.createElement("li");l.textContent=x;u.appendChild(l)});$("#mb").innerHTML="";$("#mb").appendChild(u);if(p.u){var a=document.createElement("a");a.href=p.u;a.target="_blank";a.rel="noopener";a.textContent="Open live demo ↗";$("#mb").appendChild(a)}
+  if(p.cred){var c=document.createElement("p");c.style.cssText="margin:12px 0 0;padding:10px;border:1px solid var(--line);border-radius:6px";c.textContent="Demo login. Email: "+p.cred[0]+"   Password: "+p.cred[1]+"  ";
+   [["Copy email",0],["Copy password",1]].forEach(function(z){var b=document.createElement("button");b.className="chip";b.textContent=z[0];b.style.marginRight="6px";b.onclick=function(){try{navigator.clipboard.writeText(p.cred[z[1]]).then(function(){toast(z[0]+" done")})}catch(x){toast(p.cred[z[1]])}};c.appendChild(b)});$("#mb").appendChild(c)}$("#modal").classList.add("open");$("#mx").focus()}
+function closeAll(){["modal","pal"].forEach(function(id){$("#"+id).classList.remove("open")});if(lastF)lastF.focus()}
+$("#mx").onclick=closeAll;
+document.querySelectorAll(".ov").forEach(function(o){o.addEventListener("click",function(e){if(e.target===o)closeAll()})});
+
+/* command palette */
+var acts=[["Go to About",function(){location.hash="about"}],["Go to Skills",function(){location.hash="skills"}],["Go to Projects",function(){location.hash="projects"}],["Go to Live demos",function(){location.hash="demos"}],["Go to Journey",function(){location.hash="journey"}],["Go to FAQ",function(){location.hash="faq"}],["Go to Contact",function(){location.hash="contact"}],
+["Open Recipe Hub details",function(){openM(0)}],["Open Bulk Mailer details",function(){openM(1)}],["Open School Management details",function(){openM(2)}],["Copy email address",copyMail],["Download resume",function(){dlRes()}],["Open GitHub profile",function(){window.open("https://github.com/theja1212-hub","_blank","noopener")}],["Toggle matrix rain",function(){matrix()}],["Switch language (English / தமிழ்)",function(){setLang(lg==="ta"?"en":"ta")}],["Call Theja",function(){location.href="tel:+917904800565"}],["Switch theme",function(){$("#theme").click()}],["Print this page",function(){print()}]];
+function drawPal(q){var l=$("#pl");l.innerHTML="";acts.filter(function(a){return a[0].toLowerCase().indexOf(q.toLowerCase())>-1}).forEach(function(a){var b=document.createElement("button");b.textContent=a[0];b.onclick=function(){$("#pal").classList.remove("open");a[1]()};l.appendChild(b)})}
+function openPal(){lastF=document.activeElement;$("#pal").classList.add("open");$("#pq").value="";drawPal("");$("#pq").focus()}
+$("#cpBtn").onclick=openPal;$("#pq").oninput=function(e){drawPal(e.target.value)};
+$("#pq").onkeydown=function(e){if(e.key==="Enter"){var b=$("#pl button");if(b)b.click()}};
+addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPal()}if(e.key==="Escape")closeAll()});
+
+/* copy email */
+function copyMail(){try{navigator.clipboard.writeText(MAIL).then(function(){toast("Email copied")},function(){toast(MAIL)})}catch(e){toast(MAIL)}}
+$("#copyMail").onclick=copyMail;
+
+/* contact form */
+$("#form").onsubmit=function(e){e.preventDefault();var n=$("#fn").value.trim(),m=$("#fe").value.trim(),b=$("#fm").value.trim(),er=$("#ferr");
+  if(!n){er.textContent="Enter your name.";return}
+  if(!/^\S+@\S+\.\S+$/.test(m)){er.textContent="Enter a valid email address.";return}
+  if(b.length<10){er.textContent="Write a message of at least 10 characters.";return}
+  er.textContent="";location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Portfolio message from "+n)+"&body="+encodeURIComponent(b+"\n\nReply to: "+m);toast("Opening your email app")};
+
+/* API explorer */
+var eps=[["GET","/api/recipes?page=1",200,{recipes:[{id:42,title:"Chettinad Chicken",rating:4.8,likes:132},{id:57,title:"Masala Dosa",rating:4.6,likes:98}],page:1}],
+["POST","/api/recipes",201,{id:91,title:"Lemon Rice",image:"cloudinary: auto-compressed, CDN",author:"you"}],
+["POST","/api/recipes/42/like",200,{liked:true,likes:133}],
+["POST","/api/recipes/42/comments",201,{id:7,text:"Loved it!",createdAt:"2026-12-08"}],
+["GET","/api/users/me/bookmarks",200,{bookmarks:[42,57]}],
+["GET","/api/users/me (no token)",401,{error:"Missing or invalid JWT"}]];
+eps.forEach(function(e){var b=document.createElement("button");b.textContent=e[0]+" "+e[1];b.setAttribute("aria-pressed","false");
+ b.onclick=function(){document.querySelectorAll(".eps button").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");
+  var ms=40+Math.floor(Math.random()*80);
+  $("#resp").textContent=e[0]+" "+e[1]+"\nAuthorization: Bearer <JWT>\n\nHTTP "+e[2]+"  ("+ms+" ms, sample)\n"+JSON.stringify(e[3],null,2)};
+ $("#eps").appendChild(b)});
+
+/* queue simulator */
+var qbox=$("#q"),qbtn=$("#qgo");
+function qinit(){qbox.innerHTML="";for(var k=1;k<=24;k++){var c=document.createElement("i");c.textContent=k;qbox.appendChild(c)}}
+qinit();
+qbtn.onclick=function(){qinit();qbtn.disabled=true;var cells=qbox.children,n=0,sent=0,re=0;
+ (function nx(){
+  if(n>=cells.length){qbtn.disabled=false;$("#qs").textContent="Done: "+sent+" delivered, "+re+" retried, 0 failed";return}
+  var c=cells[n];
+  function ok(){c.className="sd";sent++;n++;$("#qs").textContent="Sent "+sent+" of 24, retries "+re;setTimeout(nx,70)}
+  if(Math.random()<.15){c.className="wk";re++;setTimeout(ok,350)}else{setTimeout(ok,90)}
+ })()};
+
+/* resume download */
+function resumeHTML(){var e=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
+ var sk=["Frontend","Backend","Database","Cloud"].map(function(c){return "<b>"+c+":</b> "+skills.filter(function(s){return s[1]===c}).map(function(s){return e(s[0])}).join(", ")}).join("<br>");
+ var pj=projects.map(function(p){return "<h3 style='margin:10px 0 2px'>"+e(p.n)+" - "+e(p.sub)+"</h3>"+(p.u?"<p style='margin:0'>Live: "+e(p.u)+"</p>":"")+"<ul>"+p.pts.map(function(x){return "<li>"+e(x)+"</li>"}).join("")+"</ul>"}).join("");
+ return "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Theja S - Resume</title><style>body{font:14px/1.5 Arial,sans-serif;max-width:780px;margin:30px auto;padding:0 20px;color:#111}h1{margin:0}h2{border-bottom:1px solid #999;font-size:15px;text-transform:uppercase;margin:18px 0 6px}li{margin:3px 0}@media print{body{margin:0}}</style></head><body><h1>Theja S</h1><p>+91 7904800565 | "+MAIL+" | Chennai, India | github.com/theja1212-hub</p><h2>Summary</h2><p>Full Stack Developer specializing in the MERN stack, REST APIs and cloud deployment. Improved frontend rendering by 25% and built secure RESTful APIs in Agile environments.</p><h2>Technical skills</h2><p>"+sk+"</p><h2>Projects</h2>"+pj+"<h2>Education</h2><p><b>Dr. M.G.R. Educational and Research Institute</b>, 2022 - 2025<br>B.Tech in Mechanical Engineering, CGPA 7.45</p><h2>Competencies</h2><ul><li>System optimization: finding bottlenecks and reducing technical debt in web apps.</li><li>Hardware: custom PC builds, OS installation and troubleshooting.</li><li>Problem solving: optimized 50+ modules in the MERN ecosystem.</li></ul></body></html>"}
+var dl=null;
+if(window.claude&&claude.use){claude.use("downloads").then(function(d){if(d){dl=d;$("#dlRes").hidden=false}}).catch(function(){})}
+function dlRes(){if(!dl){toast("Download isn’t available here");return}dl.save({filename:"Theja_S_Resume.html",data:resumeHTML()}).then(function(){toast("Saved. Open it and press Ctrl P for a PDF")}).catch(function(x){if(!x||x.code!=="declined")toast("Couldn’t save the file")})}
+$("#dlRes").onclick=dlRes;
+
+/* glow cursor trail (laptops) */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!still){
+ var N=10,ds=[],px=[],mx=innerWidth/2,my=innerHeight/2,run=false;
+ for(var a=0;a<N;a++){var d=document.createElement("div");d.className="tr";d.style.opacity=(1-a/N)*.75;d.style.width=d.style.height=(14-a)+"px";document.body.appendChild(d);ds.push(d);px.push([mx,my])}
+ var lp=function(){var x=mx,y=my,mv=false;for(var a=0;a<N;a++){var p=px[a],k=.45-a*.03;p[0]+=(x-p[0])*k;p[1]+=(y-p[1])*k;ds[a].style.transform="translate3d("+p[0]+"px,"+p[1]+"px,0) translate(-50%,-50%)";x=p[0];y=p[1];if(Math.abs(mx-p[0])+Math.abs(my-p[1])>.5)mv=true}run=mv;if(mv)requestAnimationFrame(lp)};
+ addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY;if(!run){run=true;requestAnimationFrame(lp)}},{passive:true});
+}
+
+/* 3D tech orbit */
+(function(){var orb=$("#orb"),nm=["React","Redux","JavaScript","Tailwind","HTML","CSS","Node.js","Express","JWT","REST","MongoDB","Mongoose","Vercel","Render","GitHub","Cloudinary","Firebase","AngularJS","Nodemailer","IndexedDB"],tg=[],vx=0,vy=still?0:.006,R=120,dr=false,lx=0,ly=0,on=false,going=false;
+ nm.forEach(function(n,i){var k=nm.length,ph=Math.acos(-1+(2*i+1)/k),th=Math.sqrt(k*Math.PI)*ph,el=document.createElement("span");el.className="ot";el.textContent=n;el.insertAdjacentHTML("afterbegin",ico(n));orb.appendChild(el);tg.push({el:el,x:Math.cos(th)*Math.sin(ph),y:Math.sin(th)*Math.sin(ph),z:Math.cos(ph)})});
+ function draw(){var cx=Math.cos(vx),sx=Math.sin(vx),cy=Math.cos(vy),sy=Math.sin(vy);tg.forEach(function(t){var y=t.y*cx-t.z*sx,z=t.y*sx+t.z*cx,x=t.x*cy+z*sy;z=-t.x*sy+z*cy;t.x=x;t.y=y;t.z=z;var q=(z+1)/2;t.el.style.transform="translate3d("+(x*R*1.6)+"px,"+(y*R)+"px,0) translate(-50%,-50%) scale("+(.7+.5*q)+")";t.el.style.opacity=.3+.7*q})}
+ function loop(){if(!on){going=false;return}if(!dr&&!still){vx+=(.002-vx)*.03;vy+=(.006-vy)*.03}draw();requestAnimationFrame(loop)}
+ draw();
+ if(window.ResizeObserver)new ResizeObserver(function(){R=Math.min(orb.clientWidth*.28,orb.clientHeight*.4)}).observe(orb);
+ new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on&&!going){going=true;requestAnimationFrame(loop)}}).observe(orb);
+ orb.addEventListener("pointerdown",function(e){dr=true;lx=e.clientX;ly=e.clientY;try{orb.setPointerCapture(e.pointerId)}catch(x){}});
+ orb.addEventListener("pointermove",function(e){if(!dr)return;vy=Math.max(-.08,Math.min(.08,(e.clientX-lx)*.003));vx=Math.max(-.08,Math.min(.08,-(e.clientY-ly)*.003));lx=e.clientX;ly=e.clientY});
+ ["pointerup","pointercancel"].forEach(function(t){orb.addEventListener(t,function(){dr=false})});
+})();
+
+/* scroll reveal */
+if(!still&&window.IntersectionObserver){root.classList.add("js");
+ var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+ document.querySelectorAll("section>h2,section>.sub,.stats,.sv>div,.p,.demo,.tl>div,details,.ct>*,.hero>:not(canvas),#orb").forEach(function(el,i){el.classList.add("rv");el.style.transitionDelay=(i%4)*70+"ms";rio.observe(el)})}
+
+/* hero matrix rain background */
+(function(){var hero=document.querySelector(".hero"),cv=$("#hrain");if(!hero||!cv||still)return;
+ var cx=cv.getContext("2d"),dr=[],W=0,H=0,on=true,last=0,fs=16,ch="01{}<>/=;MERNJS",running=false;
+ function color(){return getComputedStyle(root).getPropertyValue("--acc").trim()||"#0ff"}
+ var col=color();
+ function size(){W=cv.width=innerWidth;H=cv.height=hero.offsetHeight;dr=[];for(var i=0;i<Math.ceil(W/fs);i++)dr.push(Math.random()*-30)}
+ function f(t){if(!on||document.hidden){running=false;return}requestAnimationFrame(f);if(t-last<45)return;last=t;
+  cx.globalCompositeOperation="destination-out";cx.fillStyle="rgba(0,0,0,.1)";cx.fillRect(0,0,W,H);cx.globalCompositeOperation="source-over";cx.fillStyle=col;cx.font=fs+"px monospace";
+  for(var i=0;i<dr.length;i++){cx.fillText(ch[Math.floor(Math.random()*ch.length)],i*fs,dr[i]*fs);if(dr[i]*fs>H&&Math.random()>.975)dr[i]=0;dr[i]++}}
+ function go(){if(!running){running=true;requestAnimationFrame(f)}}
+ size();if(window.ResizeObserver)new ResizeObserver(size).observe(hero);
+ new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on)go()}).observe(hero);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)go()});
+ $("#theme").addEventListener("click",function(){setTimeout(function(){col=color()},40)});document.addEventListener("accent",function(){col=color()});
+})();
+
+/* likes storage */
+function lkGet(n){try{return JSON.parse(localStorage.getItem("likes")||"{}")[n]}catch(x){return false}}
+function lkSet(n,v){try{var o=JSON.parse(localStorage.getItem("likes")||"{}");o[n]=v;localStorage.setItem("likes",JSON.stringify(o))}catch(x){}}
+
+try{localStorage.removeItem("acc")}catch(x){}
+
+/* ambient particle network (reacts to the pointer) */
+(function(){var c=$("#bgp");if(!c||still)return;var x=c.getContext("2d"),P=[],W=0,H=0,mx=-999,my=-999,run=false,col="#0ff";
+ function cl(){col=getComputedStyle(root).getPropertyValue("--acc").trim()||"#0ff"}
+ function size(){W=c.width=innerWidth;H=c.height=innerHeight;var n=Math.min(70,Math.floor(W*H/20000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:Math.random()-.5,vy:Math.random()-.5})}
+ function f(){if(document.hidden){run=false;return}requestAnimationFrame(f);x.clearRect(0,0,W,H);x.fillStyle=col;x.strokeStyle=col;x.lineWidth=1;
+  for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx*.5;p.y+=p.vy*.5;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+   var dx=p.x-mx,dy=p.y-my,d=dx*dx+dy*dy;if(d<16000&&d>0){var s=Math.sqrt(d);p.x+=dx/s*1.5;p.y+=dy/s*1.5}
+   x.globalAlpha=.8;x.fillRect(p.x-1,p.y-1,2,2);
+   for(var j=i+1;j<P.length;j++){var q=P[j],ax=p.x-q.x,ay=p.y-q.y,e=ax*ax+ay*ay;if(e<14000){x.globalAlpha=(1-e/14000)*.35;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}}}
+ function go(){if(!run){run=true;requestAnimationFrame(f)}}
+ cl();size();go();addEventListener("resize",size);
+ addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY},{passive:true});
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)go()});
+ document.addEventListener("accent",cl);$("#theme").addEventListener("click",function(){setTimeout(cl,40)});
+})();
+
+/* tech marquee */
+(function(){var l=["React","Node.js","Express","MongoDB","Redux","Tailwind","JWT","REST APIs","Vercel","Render","Cloudinary","Firebase","Git","CI/CD"],h="";for(var k=0;k<2;k++)l.forEach(function(n){h+="<span>"+ico(n)+n+"</span>"});$("#mqt").innerHTML=h})();
+
+/* live status: IST clock and latency sparkline */
+(function(){var clk=$("#clk"),av=$("#avl"),lat=$("#lat"),sp=$("#spark"),g=sp.getContext("2d"),d=[],vis=false;
+ for(var i=0;i<40;i++)d.push(70);
+ function tick(){var n=new Date();clk.textContent=n.toLocaleTimeString("en-GB",{timeZone:"Asia/Kolkata"});var h=+n.toLocaleString("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",hour12:false});av.textContent=(h>=9&&h<21)?"Online now":"Away, I reply next morning"}
+ function draw(){var v=Math.max(30,Math.min(130,d[d.length-1]+(Math.random()-.5)*30));d.push(v);d.shift();lat.textContent=Math.round(v)+" ms";g.clearRect(0,0,320,70);g.strokeStyle=getComputedStyle(root).getPropertyValue("--acc").trim()||"#0ff";g.lineWidth=2;g.beginPath();d.forEach(function(y,i){var py=70-(y-20)/120*64;if(i)g.lineTo(i*8,py);else g.moveTo(0,py)});g.stroke()}
+ tick();setInterval(tick,1000);
+ setInterval(function(){if(vis&&!document.hidden)draw()},600);
+ new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(sp);
+})();
+
+/* assistant chat */
+(function(){var ch=$("#chat"),inp=$("#ask");
+ var R=[[/skill|stack|tech|know/,"I work with React, Redux, JavaScript and Tailwind on the frontend, Node.js and Express on the backend, MongoDB with Mongoose for data, and Vercel, Render, GitHub and Cloudinary for the cloud."],
+ [/school/,"The School Management System has role-based access for admins, teachers and students, with attendance, marks and dashboards. Try its demo above."],
+ [/recipe/,"Recipe Hub is a MERN recipe platform with Firebase login, 15+ REST endpoints, Cloudinary images and an offline mode."],
+ [/mail/,"The Bulk Mailer handles 500+ daily emails with an async queue, retries and a JWT-protected admin dashboard."],
+ [/project|built/,"I have three projects: Recipe Hub, Bulk Mailer System and School Management System. Open the Projects section for details."],
+ [/educat|degree|college|study|cgpa/,"B.Tech in Mechanical Engineering from Dr. M.G.R. Educational and Research Institute (2022 to 2025), CGPA 7.45."],
+ [/hire|job|available|role|opportun/,"I am open to full stack and MERN roles, in Chennai or remote. Use the contact form below or email "+MAIL+"."],
+ [/contact|email|phone|reach|call/,"Email "+MAIL+" or call +91 7904800565."],
+ [/where|location|chennai|live/,"I am based in Chennai, India."],
+ [/^(hi|hello|hey)/,"Hello! Ask me about my skills, projects, education or availability."]];
+ function add(c,t){var m=mk("div","",t);m.style.cssText="margin:6px 0;"+(c==="u"?"text-align:right;color:var(--acc)":"color:var(--ink)");ch.appendChild(m);ch.scrollTop=ch.scrollHeight;return m}
+ function ask(q){q=q.trim();if(!q)return;add("u",q);var m=add("b","…");setTimeout(function(){var a="I can answer questions about my skills, projects, education, location and hiring. Try one of those.";for(var i=0;i<R.length;i++)if(R[i][0].test(q.toLowerCase())){a=R[i][1];break}m.textContent=a;ch.scrollTop=ch.scrollHeight},450)}
+ add("b","Hi! I answer from my resume. Pick a topic or type a question.");
+ $("#askb").onclick=function(){ask(inp.value);inp.value=""};inp.onkeydown=function(e){if(e.key==="Enter"){ask(inp.value);inp.value=""}};
+ ["Skills","Projects","Education","Hire you","Location"].forEach(function(s){var b=mk("button","chip",s);b.onclick=function(){ask(s)};$("#sugg").appendChild(b)});
+})();
+
+/* timeline line draws itself */
+document.querySelectorAll(".tl").forEach(function(t){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){t.classList.add("in");o.disconnect()}},{threshold:.2}).observe(t)});
+
+/* card spotlight glow and 3D tilt */
+var fine=matchMedia("(hover:hover) and (pointer:fine)").matches&&!still;
+document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".p,.s,.stat,.sv>div,.demo,details");if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");
+ if(fine&&c.matches(".p,.sv>div")){var a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;c.style.transition="transform .1s linear";c.style.transform="perspective(700px) rotateX("+(-b*6)+"deg) rotateY("+(a*8)+"deg)"}},{passive:true});
+document.addEventListener("pointerout",function(e){var c=e.target.closest&&e.target.closest(".p,.sv>div");if(c&&!c.contains(e.relatedTarget)){c.style.transform="";c.style.transition=""}});
+
+/* school management demo */
+var sd=[{n:"Aarav",p:true,m:78},{n:"Divya",p:true,m:91},{n:"Karthik",p:false,m:64},{n:"Meena",p:true,m:85},{n:"Rohan",p:true,m:52},{n:"Sana",p:true,m:96}],sRole="Admin",sSel=0,sb=$("#sch");
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function gr(m){return m>=90?"A+":m>=80?"A":m>=70?"B":m>=60?"C":m>=50?"D":"F"}
+function pc(){return Math.round(sd.filter(function(s){return s.p}).length/sd.length*100)}
+function avg(){return Math.round(sd.reduce(function(a,s){return a+s.m},0)/sd.length)}
+function stat(g,l,v){var d=mk("div");d.appendChild(mk("b","",v));d.appendChild(mk("span","",l));g.appendChild(d)}
+function drawS(){sb.innerHTML="";
+ if(sRole==="Admin"){var g=mk("div","sg");stat(g,"Students",sd.length);stat(g,"Present today",pc()+"%");stat(g,"Class average",avg());sb.appendChild(g);
+  var f=mk("div","sr"),i=mk("input");i.placeholder="New student name";i.setAttribute("aria-label","New student name");i.maxLength=20;var b=mk("button","btn","Add student");
+  b.onclick=function(){var v=i.value.trim();if(!v){toast("Enter a name");return}if(sd.length>=12){toast("Demo limit reached");return}sd.push({n:v,p:true,m:60+Math.floor(Math.random()*35)});drawS()};
+  f.appendChild(i);f.appendChild(b);sb.appendChild(f);
+  var l=mk("p","","Students: "+sd.map(function(s){return s.n}).join(", "));l.style.color="var(--mute)";sb.appendChild(l);
+ }else if(sRole==="Teacher"){var tp=mk("p","","Class 10-A attendance today: "+pc()+"%");tp.id="sAtt";sb.appendChild(tp);
+  sd.forEach(function(s){var r=mk("div","sr");r.appendChild(mk("span","n",s.n));
+   var t=mk("button","chip",s.p?"Present":"Absent");t.setAttribute("aria-pressed",s.p);t.onclick=function(){s.p=!s.p;t.textContent=s.p?"Present":"Absent";t.setAttribute("aria-pressed",s.p);$("#sAtt").textContent="Class 10-A attendance today: "+pc()+"%"};
+   var m=mk("input");m.type="number";m.min=0;m.max=100;m.value=s.m;m.setAttribute("aria-label","Marks for "+s.n);var g2=mk("span","gr",gr(s.m));
+   m.oninput=function(){var v=Math.max(0,Math.min(100,+m.value||0));s.m=v;g2.textContent=gr(v)};
+   r.appendChild(t);r.appendChild(m);r.appendChild(g2);sb.appendChild(r)})
+ }else{var sl=mk("select");sl.setAttribute("aria-label","Choose student");sd.forEach(function(s,k){var o=mk("option","",s.n);o.value=k;sl.appendChild(o)});sSel=Math.min(sSel,sd.length-1);sl.value=sSel;
+  sl.onchange=function(){sSel=+sl.value;drawS()};sb.appendChild(sl);var s=sd[sSel],g3=mk("div","sg");g3.style.marginTop="14px";stat(g3,"Today",s.p?"Present":"Absent");stat(g3,"Marks",s.m);stat(g3,"Grade",gr(s.m));sb.appendChild(g3);
+  var nt=mk("p","","Students only see their own record. Edit marks in the Teacher view, then come back to see them update.");nt.style.color="var(--mute)";sb.appendChild(nt)}}
+mkChips($("#schRoles"),["Admin","Teacher","Student"],function(){return sRole},function(c){sRole=c;drawS()});drawS();
+
+/* terminal sounds (off by default) */
+var ac=null,sOn=false;
+function tone(f,d,t,v){if(!sOn||!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+function snd(k){if(k==="key")tone(900,.03,"square",.02);else if(k==="ok"){tone(520,.09,"sine",.05);setTimeout(function(){tone(780,.12,"sine",.05)},80)}else tone(150,.2,"sawtooth",.05)}
+$("#snd").onclick=function(){sOn=!sOn;if(sOn){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(x){sOn=false}}this.textContent="Sound: "+(sOn?"on":"off");this.setAttribute("aria-pressed",sOn);if(sOn)snd("ok")};
+$("#cmd").addEventListener("input",function(){snd("key")});
+
+/* matrix rain easter egg (Konami code or terminal: matrix) */
+var mc=$("#mx2"),mctx=mc.getContext("2d"),mOn=false,drops=[],mcol="#0f0",mlast=0;
+function msize(){mc.width=innerWidth;mc.height=innerHeight;drops=[];for(var i=0;i<Math.ceil(innerWidth/16);i++)drops.push(Math.random()*-50)}
+function mrain(t){if(!mOn)return;requestAnimationFrame(mrain);if(t-mlast<45)return;mlast=t;
+ mctx.globalCompositeOperation="destination-out";mctx.fillStyle="rgba(0,0,0,.12)";mctx.fillRect(0,0,mc.width,mc.height);mctx.globalCompositeOperation="source-over";mctx.fillStyle=mcol;mctx.font="16px monospace";
+ for(var i=0;i<drops.length;i++){mctx.fillText("01{}<>/=;"[Math.floor(Math.random()*9)],i*16,drops[i]*16);if(drops[i]*16>mc.height&&Math.random()>.975)drops[i]=0;drops[i]++}}
+function matrix(){if(still){toast("Reduced motion is on");return}mOn=!mOn;mc.style.display=mOn?"block":"none";if(mOn){mcol=getComputedStyle(root).getPropertyValue("--acc")||"#0f0";msize();requestAnimationFrame(mrain)}else mctx.clearRect(0,0,mc.width,mc.height);toast(mOn?"Matrix mode on":"Matrix mode off")}
+addEventListener("resize",function(){if(mOn)msize()});
+var kk=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"],kp=0;
+addEventListener("keydown",function(e){var k=e.key.length===1?e.key.toLowerCase():e.key;kp=(k===kk[kp])?kp+1:(k===kk[0]?1:0);if(kp===kk.length){kp=0;matrix()}});
+
+/* language toggle */
+var TA=[["nav a[href=\"#about\"]","என்னைப் பற்றி"],["nav a[href=\"#skills\"]","திறன்கள்"],["nav a[href=\"#projects\"]","திட்டங்கள்"],["nav a[href=\"#demos\"]","டெமோக்கள்"],["nav a[href=\"#journey\"]","பயணம்"],["nav a[href=\"#contact\"]","தொடர்புக்கு"],
+[".badge","முழு ஸ்டாக் வேலைகளுக்குத் தயார் · சென்னை அல்லது ரிமோட்"],
+[".lead","நான் வேகமான, பாதுகாப்பான MERN பயன்பாடுகளை உருவாக்குகிறேன். இயந்திரவியல் பொறியியலிலிருந்து மென்பொருளுக்கு வந்தேன்; அதனால் அமைப்புகள், துல்லியம், தடைகள் பற்றி சிந்திக்கிறேன். API-கள் எழுதுவதைப் போலவே PC உருவாக்குவதிலும் ஆர்வம் உண்டு."],
+[".btns a[href=\"#projects\"]","என் திட்டங்களைப் பார்க்க"],[".btns a[href=\"#contact\"]","என்னை வேலைக்கு எடுங்கள்"],["#copyMail","மின்னஞ்சலை நகலெடு"],["#dlRes","ரெஸ்யூமை பதிவிறக்கு"],
+["#about h2","என்னைப் பற்றி"],["#about .sub","சென்னையைச் சேர்ந்த Full Stack Developer. REST API-களை வடிவமைத்து, React இடைமுகங்களை உருவாக்கி, CI/CD மூலம் கிளவுடில் வெளியிடுகிறேன். இயந்திரவியல் பொறியியல் படிப்பு (2022–2025), சிக்கல்களை பகுதிகளாகப் பிரிக்கக் கற்றுத் தந்தது."],
+["#stats .stat:nth-child(1) span","வேகமான ரெண்டரிங்"],["#stats .stat:nth-child(2) span","REST endpoint-கள் வடிவமைப்பு"],["#stats .stat:nth-child(3) span","தினமும் மின்னஞ்சல்கள், தோல்வி இல்லை"],["#stats .stat:nth-child(4) span","MERN தொகுதிகள் மேம்படுத்தல்"],
+["#services h2","நான் செய்வது"],["#skills h2","திறன்கள்"],["#orbit h2","தொழில்நுட்ப சுழற்சி"],["#orbit .sub","இழுத்து என் தொழில்நுட்பங்களை 3D-யில் சுழற்றுங்கள்."],
+["#projects h2","திட்டங்கள்"],["#projects .sub","மூன்று முழு ஸ்டாக் திட்டங்கள், MERN ஸ்டாக்கில் தொடக்கம் முதல் இறுதி வரை உருவாக்கப்பட்டவை."],
+["#demos h2","நேரடி டெமோக்கள்"],["#journey h2","பயணம்"],["#faq h2","உங்கள் கேள்விகள்"],["#contact h2","தொடர்புக்கு"],
+["#contact .sub","முழு ஸ்டாக் மற்றும் MERN வேலைகளுக்குத் திறந்திருக்கிறேன். செய்தி அனுப்புங்கள்; உங்கள் மின்னஞ்சல் செயலி தயாராகத் திறக்கும்."],
+["#form label:nth-child(1)","உங்கள் பெயர்"],["#form label:nth-child(2)","உங்கள் மின்னஞ்சல்"],["#form label:nth-child(3)","செய்தி"],["#form button","செய்தி அனுப்பு"],
+["footer","© 2026 தேஜா எஸ். HTML, CSS, JavaScript கொண்டு கையால் உருவாக்கப்பட்டது. விரைவான வழிசெலுத்தலுக்கு Ctrl K அழுத்தவும்."]],orig=[],lg="en";
+function getT(el){var n=el.firstChild;return el.children.length&&n&&n.nodeType===3?n.nodeValue:el.textContent}
+function setT(el,t){var n=el.firstChild;if(el.children.length&&n&&n.nodeType===3)n.nodeValue=t;else el.textContent=t}
+function setLang(l){lg=l;TA.forEach(function(r,i){var el=$(r[0]);if(!el)return;if(orig[i]===undefined)orig[i]=getT(el);setT(el,l==="ta"?r[1]:orig[i])});root.lang=l;$("#lang").textContent=l==="ta"?"EN":"தமிழ்";try{localStorage.setItem("lang",l)}catch(x){}}
+$("#lang").onclick=function(){setLang(lg==="ta"?"en":"ta")};
+try{if(localStorage.getItem("lang")==="ta")setLang("ta")}catch(x){}
+
+/* terminal */
+var out=$("#out"),hist=[],hi=0;
+function say(t){out.textContent+=t+"\n";out.scrollTop=out.scrollHeight}
+var C={
+ help:function(){return"Commands: about, skills, projects, stats, demo, hire, contact, theme, clear\nTip: Ctrl K opens the full menu."},
+ demo:function(){location.hash="demos";return"Scrolling to the live demos."},
+ matrix:function(){matrix();return"Matrix rain toggled."},
+ resume:function(){dlRes();return"Resume download requested."},
+ hire:function(){location.hash="contact";return"Great idea. Send a message or email "+MAIL},
+ about:function(){return"Theja S, Full Stack Developer in Chennai. MERN stack, REST APIs, cloud deploys. Former mechanical engineering student."},
+ skills:function(){return"Frontend: React, Redux, JS, Tailwind\nBackend: Node, Express, JWT\nDatabase: MongoDB, Mongoose\nCloud: Vercel, Render, GitHub, Cloudinary"},
+ projects:function(){return"1. Recipe Hub (MERN, offline mode, OAuth)\n2. Bulk Mailer System (queue, JWT, 500+ emails/day)\n3. School Management System (roles, attendance, marks)"},
+ stats:function(){return"25% faster rendering | 15+ endpoints | 500+ emails/day | 50+ modules optimized"},
+ contact:function(){return MAIL+"\n+91 7904800565\ngithub.com/theja1212-hub"},
+ theme:function(){$("#theme").click();return"Theme switched."},
+ clear:function(){out.textContent="";return""}};
+say("Welcome. Type help to begin.");
+$("#cmd").onkeydown=function(e){var i=e.target;
+  if(e.key==="Enter"){var v=i.value.trim().toLowerCase();i.value="";if(!v)return;hist.push(v);hi=hist.length;say("$ "+v);snd(C[v]?"ok":"bad");
+    var r=C[v]?C[v]():"Unknown command “"+v+"”. Type help.";if(r)say(r)}
+  else if(e.key==="ArrowUp"&&hi>0){hi--;i.value=hist[hi]}
+  else if(e.key==="ArrowDown"){hi=Math.min(hi+1,hist.length);i.value=hist[hi]||""}};
+})();
+</script>
+</body>
+</html>
